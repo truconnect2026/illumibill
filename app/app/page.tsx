@@ -14,6 +14,8 @@ import { useToast } from "@/ui/toast";
 import { addToHistory, clearHistory, getHistory } from "@/lib/analysis-history";
 import { formatCurrency, formatDate, formatTime } from "@/lib/analysis-utils";
 import { DocumentAnalysis } from "@/lib/types";
+import { focusRing, typography } from "@/lib/ui-tokens";
+import { cn } from "@/lib/utils";
 
 const FREE_LIMIT = 1;
 const PENDING_TOAST_KEY = "illumibill-pending-toast";
@@ -135,8 +137,8 @@ export default function AppPage() {
       if (response.ok && data.analysis?.id) {
         pushToResults(data.analysis);
       } else {
-        setAnalysisError({ message: data.error || "Unable to load demo analysis.", fallback: data.fallback });
-        toast({ title: "Demo failed", description: data.error || "Unable to load demo analysis." });
+        setAnalysisError({ message: data.error || "Unable to load the demo analysis.", fallback: data.fallback });
+        toast({ title: "Demo failed", description: data.error || "Try again in a moment." });
       }
     } catch {
       setAnalysisError({
@@ -180,13 +182,15 @@ export default function AppPage() {
         pushToResults(data.analysis);
       } else {
         setAnalysisError({ message: data.error || "Unable to analyze.", fallback: data.fallback });
-        toast({ title: "Analysis failed", description: data.error || "Unable to analyze." });
+        setShowText(true);
+        toast({ title: "Analysis failed", description: data.error || "Try pasting itemized text." });
       }
     } catch {
       setAnalysisError({
         message: "We couldn't analyze that file.",
         fallback: "Paste the itemized text or try the demo bill instead."
       });
+      setShowText(true);
       toast({ title: "Analysis failed", description: "Check your connection or try again." });
     } finally {
       clearInterval(interval);
@@ -218,25 +222,7 @@ export default function AppPage() {
   };
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-6xl flex-col gap-10 px-6 pb-16 pt-10">
-      <nav className="flex flex-wrap items-center justify-between gap-4">
-        <Link href="/" className="text-lg font-semibold">
-          IllumiBill
-        </Link>
-        <div className="flex flex-wrap items-center gap-3 text-sm">
-          <Button variant="ghost" size="sm" asChild>
-            <Link href="/app">New analysis</Link>
-          </Button>
-          <Button variant="ghost" size="sm" asChild>
-            <Link href="/billing">Billing</Link>
-          </Button>
-          <Button variant="ghost" size="sm" asChild>
-            <Link href="/privacy">Privacy</Link>
-          </Button>
-          <Button size="sm" onClick={() => handleCheckout("subscription")}>Upgrade</Button>
-        </div>
-      </nav>
-
+    <div className="space-y-10">
       <section className="grid gap-6 lg:grid-cols-[1.4fr_0.6fr]">
         <UploadCard
           onFileSelect={(file) => {
@@ -267,7 +253,7 @@ export default function AppPage() {
           <Card>
             <CardContent className="space-y-4 pt-6">
               <div>
-                <p className="text-xs uppercase tracking-[0.2em] text-slate-400">Status</p>
+                <p className={typography.label}>Status</p>
                 <p className="mt-2 text-sm text-slate-600">
                   Free remaining: <span className="font-semibold text-slate-900">{freeRemaining}</span>
                 </p>
@@ -279,18 +265,25 @@ export default function AppPage() {
                 </p>
               </div>
               <div>
-                <label className="text-xs uppercase tracking-[0.2em] text-slate-400">Billing email</label>
+                <label className={typography.label} htmlFor="billing-email">Billing email</label>
                 <input
+                  id="billing-email"
                   value={email}
                   onChange={(event) => {
                     setEmail(event.target.value);
                     localStorage.setItem("illumibill-email", event.target.value);
                   }}
                   placeholder="you@company.com"
-                  className="mt-2 w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm"
+                  className={cn(
+                    "mt-2 w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm",
+                    focusRing
+                  )}
                 />
               </div>
-              <Button variant="outline" size="sm" onClick={() => handleCheckout("payment")}>Buy 5 analyses</Button>
+              <div className="flex flex-wrap gap-2">
+                <Button variant="outline" size="sm" onClick={() => handleCheckout("payment")}>Buy 5 analyses</Button>
+                <Button size="sm" onClick={() => handleCheckout("subscription")}>Go Pro</Button>
+              </div>
             </CardContent>
           </Card>
 
@@ -299,7 +292,7 @@ export default function AppPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-semibold">Recent analyses</p>
-                  <p className="text-xs text-[hsl(var(--muted-foreground))]">Stored locally in this browser.</p>
+                  <p className={typography.meta}>Stored locally in this browser.</p>
                 </div>
                 <Button variant="ghost" size="sm" onClick={() => setConfirmClear(true)} disabled={!history.length}>
                   Clear history
@@ -312,7 +305,11 @@ export default function AppPage() {
                   <Link
                     key={item.id}
                     href={`/app/results?id=${item.id}`}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/70 px-4 py-3 text-sm transition hover:border-indigo-200"
+                    className={cn(
+                      "flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/70 px-4 py-3 text-sm transition",
+                      "hover:border-indigo-200",
+                      focusRing
+                    )}
                   >
                     <div>
                       <p className="font-medium text-slate-900 capitalize">{item.docType} report</p>
@@ -321,7 +318,7 @@ export default function AppPage() {
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm font-semibold text-slate-900">{formatCurrency(item.summary.total)}</p>
+                      <p className="text-sm font-semibold text-slate-900 tabular-nums">{formatCurrency(item.summary.total)}</p>
                       <p className="text-xs text-slate-500">{item.summary.flaggedCount} flags</p>
                     </div>
                   </Link>
@@ -334,18 +331,20 @@ export default function AppPage() {
             </CardContent>
           </Card>
 
-          {processing ? (
-            <Card>
-              <CardContent className="space-y-4 pt-6">
-                <Stepper activeIndex={step} />
+          <Card className="min-h-[220px]">
+            <CardContent className="space-y-4 pt-6">
+              <Stepper activeIndex={processing ? step : -1} />
+              {processing ? (
                 <div className="space-y-2">
                   <Skeleton className="h-4 w-3/4" />
                   <Skeleton className="h-4 w-2/3" />
                   <Skeleton className="h-4 w-1/2" />
                 </div>
-              </CardContent>
-            </Card>
-          ) : null}
+              ) : (
+                <p className="text-xs text-slate-500">Analysis steps will appear here while your document is processed.</p>
+              )}
+            </CardContent>
+          </Card>
         </div>
       </section>
 
@@ -372,6 +371,6 @@ export default function AppPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </main>
+    </div>
   );
 }

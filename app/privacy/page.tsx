@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { Button } from "@/ui/button";
 import { Card, CardContent, CardHeader } from "@/ui/card";
+import { cn } from "@/lib/utils";
+import { focusRing, layout, typography } from "@/lib/ui-tokens";
 
 export default function PrivacyPage() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-10 px-6 pb-16 pt-10">
-      <nav className="flex items-center justify-between">
-        <Link href="/" className="text-lg font-semibold">
+    <main className={cn(layout.container, layout.page, layout.pageContent)}>
+      <nav className="flex flex-wrap items-center justify-between gap-4">
+        <Link href="/" className={cn("rounded-lg text-lg font-semibold", focusRing)}>
           IllumiBill
         </Link>
         <Button variant="outline" size="sm" asChild>
@@ -17,7 +19,7 @@ export default function PrivacyPage() {
       <Card>
         <CardHeader>
           <p className="text-sm font-semibold">Privacy stance</p>
-          <p className="text-xs text-[hsl(var(--muted-foreground))]">Clear, clinical, and minimal retention.</p>
+          <p className={typography.meta}>Clear, clinical, and minimal retention.</p>
         </CardHeader>
         <CardContent className="space-y-4 text-sm text-[hsl(var(--muted-foreground))]">
           <p>
@@ -28,9 +30,7 @@ export default function PrivacyPage() {
             Stripe handles payments and stores billing details. Entitlements are stored in a minimal JSON file
             keyed by Stripe customer ID to unlock credits or subscriptions.
           </p>
-          <p>
-            You can clear local history at any time by removing site data in your browser settings.
-          </p>
+          <p>You can clear local history at any time by removing site data in your browser settings.</p>
         </CardContent>
       </Card>
     </main>

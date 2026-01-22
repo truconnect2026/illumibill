@@ -4,6 +4,7 @@ import { Badge } from "@/ui/badge";
 import { KpiStrip } from "@/components/kpi-strip";
 import { DocumentAnalysis } from "@/lib/types";
 import { formatCurrency, formatDate, formatTime } from "@/lib/analysis-utils";
+import { typography } from "@/lib/ui-tokens";
 
 export function ResultsHeader({
   analysis,
@@ -29,7 +30,7 @@ export function ResultsHeader({
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <Badge className="border-indigo-200 bg-indigo-50 text-indigo-700">Report</Badge>
-          <h1 className="mt-3 text-2xl font-semibold text-slate-900 sm:text-3xl">Analysis results</h1>
+          <h1 className={typography.h1}>Analysis results</h1>
           <p className="mt-1 text-xs text-[hsl(var(--muted-foreground))]">
             Generated {formatDate(analysis.createdAt)} at {formatTime(analysis.createdAt)}
           </p>

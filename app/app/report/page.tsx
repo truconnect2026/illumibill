@@ -73,45 +73,38 @@ export default function ReportPage() {
 
   if (loading) {
     return (
-      <main className="mx-auto flex min-h-screen max-w-5xl flex-col gap-6 px-6 pb-16 pt-10">
+      <div className="flex flex-col gap-6">
         <Skeleton className="h-10 w-1/2" />
         <Skeleton className="h-24 w-full" />
         <Skeleton className="h-64 w-full" />
-      </main>
+      </div>
     );
   }
 
   if (!analysis) {
     return (
-      <main className="mx-auto flex min-h-screen max-w-5xl flex-col gap-8 px-6 pb-16 pt-10">
-        <Card>
-          <CardContent className="space-y-3 pt-6 text-center">
-            <p className="text-sm font-semibold">No report found.</p>
-            <p className="text-xs text-[hsl(var(--muted-foreground))]">Run a new analysis to generate a report.</p>
-            <Button asChild>
-              <Link href="/app">Start new analysis</Link>
-            </Button>
-          </CardContent>
-        </Card>
-      </main>
+      <Card>
+        <CardContent className="space-y-3 pt-6 text-center">
+          <p className="text-sm font-semibold">No report found.</p>
+          <p className="text-xs text-[hsl(var(--muted-foreground))]">Run a new analysis to generate a report.</p>
+          <Button asChild>
+            <Link href="/app">Start new analysis</Link>
+          </Button>
+        </CardContent>
+      </Card>
     );
   }
 
   return (
     <PrintStyles>
-      <main className="mx-auto flex min-h-screen max-w-5xl flex-col gap-8 px-6 pb-16 pt-10">
+      <div className="space-y-8">
         <div className="flex flex-wrap items-center justify-between gap-3 no-print">
-          <Link href="/" className="text-lg font-semibold">
-            IllumiBill
-          </Link>
-          <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={() => window.print()}>
-              Print report
-            </Button>
-            <Button variant="outline" size="sm" asChild>
-              <Link href={`/app/results?id=${analysis.id}`}>Back to results</Link>
-            </Button>
-          </div>
+          <Button variant="outline" size="sm" onClick={() => window.print()}>
+            Print report
+          </Button>
+          <Button variant="outline" size="sm" asChild>
+            <Link href={`/app/results?id=${analysis.id}`}>Back to results</Link>
+          </Button>
         </div>
 
         <ResultsHeader analysis={analysis} showActions={false} />
@@ -132,7 +125,7 @@ export default function ReportPage() {
             <LineItemList items={analysis.lineItems} expanded />
           </CardContent>
         </Card>
-      </main>
+      </div>
     </PrintStyles>
   );
 }

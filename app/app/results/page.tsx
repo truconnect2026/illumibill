@@ -150,7 +150,7 @@ export default function ResultsPage() {
 
   if (loading) {
     return (
-      <main className="mx-auto flex min-h-screen max-w-6xl flex-col gap-8 px-6 pb-16 pt-10">
+      <div className="space-y-6">
         <div className="space-y-4">
           <Skeleton className="h-8 w-40" />
           <Skeleton className="h-10 w-1/2" />
@@ -163,34 +163,26 @@ export default function ResultsPage() {
           </div>
           <Skeleton className="h-64 w-full" />
         </div>
-      </main>
+      </div>
     );
   }
 
   if (!analysis) {
     return (
-      <main className="mx-auto flex min-h-screen max-w-6xl flex-col gap-8 px-6 pb-16 pt-10">
-        <Card>
-          <CardContent className="space-y-3 pt-6 text-center">
-            <p className="text-sm font-semibold">No analysis found.</p>
-            <p className="text-xs text-[hsl(var(--muted-foreground))]">{error || "Run a new analysis to see results."}</p>
-            <Button asChild>
-              <Link href="/app">Start new analysis</Link>
-            </Button>
-          </CardContent>
-        </Card>
-      </main>
+      <Card>
+        <CardContent className="space-y-3 pt-6 text-center">
+          <p className="text-sm font-semibold">No analysis found.</p>
+          <p className="text-xs text-[hsl(var(--muted-foreground))]">{error || "Run a new analysis to see results."}</p>
+          <Button asChild>
+            <Link href="/app">Start new analysis</Link>
+          </Button>
+        </CardContent>
+      </Card>
     );
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-6xl flex-col gap-8 px-6 pb-16 pt-10">
-      <nav className="flex flex-wrap items-center justify-between gap-3 no-print">
-        <Link href="/" className="text-lg font-semibold">
-          IllumiBill
-        </Link>
-      </nav>
-
+    <div className="space-y-8">
       <ResultsHeader analysis={analysis} onOpenReport={handleOpenReport} onPrint={handlePrint} />
 
       <section className="grid gap-6 lg:grid-cols-[1.1fr_0.6fr]">
@@ -240,6 +232,6 @@ export default function ResultsPage() {
           <InsightRail analysis={analysis} onOpenReport={handleOpenReport} onPrint={handlePrint} />
         </div>
       </section>
-    </main>
+    </div>
   );
 }

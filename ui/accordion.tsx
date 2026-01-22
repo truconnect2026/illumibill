@@ -22,10 +22,12 @@ const AccordionTrigger = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger>
 >(({ className, children, ...props }, ref) => (
   <AccordionPrimitive.Header className="flex">
-  <AccordionPrimitive.Trigger
+    <AccordionPrimitive.Trigger
       ref={ref}
       className={cn(
-        "flex flex-1 items-center justify-between gap-4 px-5 py-4 text-left text-sm font-medium transition hover:text-[hsl(var(--primary))] motion-reduce:transition-none",
+        "flex flex-1 items-center justify-between gap-4 rounded-xl px-5 py-4 text-left text-sm font-medium transition",
+        "hover:text-[hsl(var(--primary))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))]",
+        "focus-visible:ring-offset-2 ring-offset-background motion-reduce:transition-none",
         className
       )}
       {...props}

@@ -3,15 +3,17 @@ import { Button } from "@/ui/button";
 import { Card, CardContent, CardHeader } from "@/ui/card";
 import { Badge } from "@/ui/badge";
 import { CheckCircle2 } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { focusRing, layout, typography } from "@/lib/ui-tokens";
 
 export default function HomePage() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-6xl flex-col gap-20 px-6 pb-24 pt-16">
-      <header className="flex items-center justify-between">
-        <Link href="/" className="text-lg font-semibold">
+    <main className={cn(layout.container, layout.page, "flex flex-col gap-20 pb-24 pt-16")}>
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <Link href="/" className={cn("rounded-lg text-lg font-semibold", focusRing)}>
           IllumiBill
         </Link>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <Button variant="ghost" size="sm" asChild>
             <Link href="/privacy">Privacy</Link>
           </Button>
@@ -27,10 +29,8 @@ export default function HomePage() {
       <section className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="space-y-6">
           <Badge className="border-indigo-200 bg-indigo-50 text-indigo-700">Bill decoder</Badge>
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-[40px]">
-            Understand any bill in minutes.
-          </h1>
-          <p className="text-base text-[hsl(var(--muted-foreground))]">
+          <h1 className={typography.h1}>Understand any bill in minutes.</h1>
+          <p className={typography.lead}>
             IllumiBill turns medical, legal, and complex invoices into plain-English insights with clear flags,
             benchmarks, and next steps.
           </p>
@@ -53,7 +53,7 @@ export default function HomePage() {
         <Card className="overflow-hidden">
           <CardHeader>
             <p className="text-sm font-semibold">What you get</p>
-            <p className="text-xs text-[hsl(var(--muted-foreground))]">Premium reporting, ready to share.</p>
+            <p className={typography.meta}>Premium reporting, ready to share.</p>
           </CardHeader>
           <CardContent className="space-y-4 text-sm">
             {[
@@ -73,40 +73,38 @@ export default function HomePage() {
 
       <section className="space-y-6">
         <div>
-          <h2 className="text-2xl font-semibold">Pricing preview</h2>
-          <p className="text-sm text-[hsl(var(--muted-foreground))]">
-            Start free, then add credits or go unlimited.
-          </p>
+          <h2 className={typography.h2}>Pricing preview</h2>
+          <p className={typography.body}>Start free, then add credits or go unlimited.</p>
         </div>
         <div className="grid gap-4 md:grid-cols-3">
           <Card>
             <CardHeader>
               <p className="text-sm font-semibold">Free</p>
-              <p className="text-xs text-[hsl(var(--muted-foreground))]">1 analysis</p>
+              <p className={typography.meta}>1 analysis</p>
             </CardHeader>
             <CardContent>
               <p className="text-2xl font-semibold">$0</p>
-              <p className="text-xs text-[hsl(var(--muted-foreground))]">Perfect for a single bill.</p>
+              <p className={typography.meta}>Perfect for a single bill.</p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader>
               <p className="text-sm font-semibold">Credits pack</p>
-              <p className="text-xs text-[hsl(var(--muted-foreground))]">5 analyses</p>
+              <p className={typography.meta}>5 analyses</p>
             </CardHeader>
             <CardContent>
               <p className="text-2xl font-semibold">$19</p>
-              <p className="text-xs text-[hsl(var(--muted-foreground))]">Use anytime, no subscription.</p>
+              <p className={typography.meta}>Use anytime, no subscription.</p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader>
               <p className="text-sm font-semibold">Pro</p>
-              <p className="text-xs text-[hsl(var(--muted-foreground))]">Unlimited</p>
+              <p className={typography.meta}>Unlimited</p>
             </CardHeader>
             <CardContent>
               <p className="text-2xl font-semibold">$49/mo</p>
-              <p className="text-xs text-[hsl(var(--muted-foreground))]">Always on, priority results.</p>
+              <p className={typography.meta}>Always on, priority results.</p>
             </CardContent>
           </Card>
         </div>

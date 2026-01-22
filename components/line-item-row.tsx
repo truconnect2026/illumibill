@@ -9,9 +9,9 @@ export function LineItemRow({ item }: { item: LineItem }) {
   const amountLabel = formatCurrency(item.amount);
 
   return (
-    <AccordionItem value={String(item.index)} className="print-avoid">
+    <AccordionItem value={String(item.index)} className="print-avoid border-slate-200/70">
       <AccordionTrigger className="py-4">
-        <div className="flex w-full flex-col gap-3 text-left sm:flex-row sm:items-start sm:justify-between">
+        <div className="grid w-full gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
           <div className="space-y-2">
             <p className="text-sm font-semibold text-slate-900">{item.description}</p>
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
@@ -30,7 +30,7 @@ export function LineItemRow({ item }: { item: LineItem }) {
         </div>
       </AccordionTrigger>
       <AccordionContent>
-        <div className="space-y-4 text-xs text-slate-600">
+        <div className="space-y-4 border-t border-slate-100 pt-4 text-xs text-slate-600">
           <div className="grid gap-3 rounded-xl border border-slate-200 bg-white/80 p-4 sm:grid-cols-2">
             <div>
               <p className="text-[11px] uppercase tracking-[0.2em] text-slate-400">Category</p>

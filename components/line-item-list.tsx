@@ -9,7 +9,7 @@ export function LineItemList({ items, expanded = false }: { items: LineItem[]; e
     : { type: "single" as const, collapsible: true };
 
   return (
-    <Accordion {...accordionProps} className="space-y-3">
+    <Accordion {...accordionProps} className="space-y-2">
       {items.map((item) => (
         <LineItemRow key={`${item.index}-${item.description}`} item={item} />
       ))}

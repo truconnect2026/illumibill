@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { Card, CardContent, CardHeader } from "@/ui/card";
 import { Button } from "@/ui/button";
 import { cn } from "@/lib/utils";
+import { focusRing, typography } from "@/lib/ui-tokens";
 import { FileText, UploadCloud } from "lucide-react";
 
 type UploadCardProps = {
@@ -22,6 +23,8 @@ type UploadCardProps = {
   fallbackMessage?: string;
 };
 
+const formatBadges = ["PDF", "PNG", "JPG"];
+
 export function UploadCard({
   onFileSelect,
   onAnalyze,
@@ -39,11 +42,16 @@ export function UploadCard({
 }: UploadCardProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const isDisabled = processing;
+  const handlePaste = () => {
+    if (!showText) {
+      onToggleText();
+    }
+  };
 
   return (
     <Card className="overflow-hidden">
       <CardHeader>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-sm font-semibold">Upload a bill</p>
             <p className="text-sm text-[hsl(var(--muted-foreground))]">
@@ -56,9 +64,12 @@ export function UploadCard({
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div
+        <button
+          type="button"
           className={cn(
-            "flex min-h-[160px] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-slate-200 bg-white/60 px-6 text-center transition hover:border-indigo-200",
+            "flex min-h-[170px] w-full flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-slate-200",
+            "bg-white/60 px-6 text-center transition hover:border-indigo-200",
+            focusRing,
             isDisabled && "cursor-not-allowed opacity-60"
           )}
           onClick={() => {
@@ -66,11 +77,29 @@ export function UploadCard({
               inputRef.current?.click();
             }
           }}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              if (!isDisabled) {
+                inputRef.current?.click();
+              }
+            }
+          }}
+          disabled={isDisabled}
+          aria-label="Upload a bill file"
         >
           <UploadCloud className="h-6 w-6 text-indigo-500" />
           <div>
             <p className="text-sm font-medium">Drop your invoice or browse</p>
-            <p className="text-xs text-slate-500">PDF, PNG, or JPG. Max 10MB.</p>
+            <p className="text-xs text-slate-500">Fastest results with itemized statements.</p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
+            {formatBadges.map((format) => (
+              <span key={format} className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[11px]">
+                {format}
+              </span>
+            ))}
+            <span className="text-[11px] text-slate-400">Max 10MB</span>
           </div>
           {selectedFile ? (
             <div className="flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600">
@@ -78,12 +107,13 @@ export function UploadCard({
               {selectedFile.name}
             </div>
           ) : null}
-        </div>
+        </button>
         <input
           ref={inputRef}
           type="file"
           accept="application/pdf,image/*"
           className="hidden"
+          aria-label="Select a bill file"
           onChange={(event) => {
             const file = event.target.files?.[0];
             if (file) {
@@ -103,13 +133,20 @@ export function UploadCard({
           ) : null}
         </div>
         {showText ? (
-          <textarea
-            value={textValue}
-            onChange={(event) => onTextChange(event.target.value)}
-            placeholder="Paste itemized bill text here..."
-            className="min-h-[140px] w-full rounded-xl border border-slate-200 bg-white/80 p-3 text-sm"
-            disabled={isDisabled}
-          />
+          <div className="space-y-2">
+            <label className={typography.label} htmlFor="paste-text">Paste itemized text</label>
+            <textarea
+              id="paste-text"
+              value={textValue}
+              onChange={(event) => onTextChange(event.target.value)}
+              placeholder="Paste itemized bill text here..."
+              className={cn(
+                "min-h-[140px] w-full rounded-xl border border-slate-200 bg-white/80 p-3 text-sm",
+                focusRing
+              )}
+              disabled={isDisabled}
+            />
+          </div>
         ) : null}
         <div className="flex flex-wrap gap-3">
           <Button onClick={onAnalyze} disabled={disableAnalyze}>
@@ -117,15 +154,18 @@ export function UploadCard({
           </Button>
         </div>
         {errorMessage ? (
-          <div className="rounded-xl border border-rose-100 bg-rose-50 px-4 py-3 text-xs text-rose-700">
-            <p className="text-sm font-semibold">We hit a snag</p>
+          <div
+            className="rounded-xl border border-rose-100 bg-rose-50 px-4 py-3 text-xs text-rose-700"
+            role="alert"
+          >
+            <p className="text-sm font-semibold">We could not read that file.</p>
             <p className="mt-1">{errorMessage}</p>
             {fallbackMessage ? <p className="mt-1">{fallbackMessage}</p> : null}
             <div className="mt-3 flex flex-wrap gap-2">
-              <Button variant="outline" size="sm" onClick={onToggleText}>
+              <Button size="sm" onClick={handlePaste}>
                 Paste text
               </Button>
-              <Button size="sm" onClick={onDemo}>
+              <Button variant="outline" size="sm" onClick={onDemo}>
                 Try demo bill
               </Button>
             </div>

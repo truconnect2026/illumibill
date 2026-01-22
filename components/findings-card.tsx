@@ -3,6 +3,7 @@ import { Badge } from "@/ui/badge";
 import { StatusBadge } from "@/components/status-badge";
 import { LineItem } from "@/lib/types";
 import { formatCurrency, getItemSeverity, getSeverityRank } from "@/lib/analysis-utils";
+import { typography } from "@/lib/ui-tokens";
 
 export function FindingsCard({ items }: { items: LineItem[] }) {
   const flaggedItems = items.filter((item) => item.flags.length > 0);
@@ -20,8 +21,8 @@ export function FindingsCard({ items }: { items: LineItem[] }) {
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm font-semibold">Top findings</p>
-            <p className="text-xs text-[hsl(var(--muted-foreground))]">Highest priority issues by severity and amount.</p>
+            <p className={typography.h3}>Top findings</p>
+            <p className={typography.meta}>Highest priority issues by severity and amount.</p>
           </div>
           <Badge className="border-indigo-200 bg-indigo-50 text-indigo-700">Top 3</Badge>
         </div>

@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader } from "@/ui/card";
 import { LineItem } from "@/lib/types";
 import { categoryLabels, formatCurrency } from "@/lib/analysis-utils";
+import { typography } from "@/lib/ui-tokens";
 
 export function CategoryBreakdownCard({ items }: { items: LineItem[] }) {
   const totals = Object.entries(
@@ -23,8 +24,8 @@ export function CategoryBreakdownCard({ items }: { items: LineItem[] }) {
   return (
     <Card className="print-card">
       <CardHeader>
-        <p className="text-sm font-semibold">Category breakdown</p>
-        <p className="text-xs text-[hsl(var(--muted-foreground))]">Totals by category with item count.</p>
+        <p className={typography.h3}>Category breakdown</p>
+        <p className={typography.meta}>Totals by category with item count.</p>
       </CardHeader>
       <CardContent className="space-y-3 text-sm">
         {totals.length ? (

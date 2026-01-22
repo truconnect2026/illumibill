@@ -28,7 +28,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [messages, setMessages] = React.useState<ToastMessage[]>([]);
 
   const toast = React.useCallback((message: Omit<ToastMessage, "id">) => {
-    setMessages((prev) => [...prev, { ...message, id: crypto.randomUUID() }]);
+    setMessages([{ ...message, id: crypto.randomUUID() }]);
   }, []);
 
   return (
