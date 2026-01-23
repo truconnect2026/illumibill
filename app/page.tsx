@@ -34,7 +34,7 @@ export default function HomePage() {
           <div className={cn("divide-y", dividers.dark)}>
             <section className={cn("section-hero px-8 py-12 sm:py-14", surfaces.band)}>
               <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-                <div className="order-2 space-y-6 lg:order-1">
+                <div className="space-y-6">
                   <Badge className="neon-gradient text-white shadow-soft">Bill decoder</Badge>
                   <h1 className={cn(typography.h1, "text-white")}>Understand any bill in minutes.</h1>
                   <p className={typography.lead}>
@@ -63,7 +63,7 @@ export default function HomePage() {
                     <span>Clear flags & explanations</span>
                   </div>
                 </div>
-                <div className="order-1 space-y-4 lg:order-2">
+                <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <p className={typography.label}>Product preview</p>
                     <span className="rounded-full border border-emerald-400/40 bg-emerald-400/15 px-2 py-0.5 text-[11px] font-medium text-emerald-200">
@@ -73,7 +73,7 @@ export default function HomePage() {
                   <div className="relative">
                     <div className="absolute -inset-4 rounded-[32px] border border-white/10 bg-white/5 blur-[1px]" />
                     <div className="absolute -inset-2 rounded-[30px] border border-white/15 bg-white/10" />
-                    <div className="relative space-y-4">
+                    <div className="relative max-h-[420px] space-y-3 overflow-hidden">
                       <Card className="overflow-hidden">
                         <CardContent className="grid grid-cols-3 gap-4 pt-5 text-sm">
                           <div>
@@ -125,38 +125,7 @@ export default function HomePage() {
                           </div>
                         </CardContent>
                       </Card>
-                      <Card className="overflow-hidden">
-                        <CardHeader>
-                          <p className="text-sm font-semibold text-white">Line items</p>
-                          <p className={typography.meta}>Itemized rows with flags and context.</p>
-                        </CardHeader>
-                        <CardContent className="space-y-2 text-xs">
-                          <div className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/5 px-3 py-2">
-                            <div>
-                              <p className="text-sm font-medium text-white">MRI Lumbar</p>
-                              <p className="text-xs text-white/50">Code 72148 - Imaging</p>
-                            </div>
-                            <div className="text-right">
-                              <p className="text-sm font-semibold text-white tabular-nums">$840</p>
-                              <span className="rounded-full border border-amber-400/40 bg-amber-400/15 px-2 py-0.5 text-[11px] font-medium text-amber-200">
-                                Review
-                              </span>
-                            </div>
-                          </div>
-                          <div className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/5 px-3 py-2">
-                            <div>
-                              <p className="text-sm font-medium text-white">Lab Panel</p>
-                              <p className="text-xs text-white/50">Code 80053 - Labs</p>
-                            </div>
-                            <div className="text-right">
-                              <p className="text-sm font-semibold text-white tabular-nums">$144</p>
-                              <span className="rounded-full border border-emerald-400/40 bg-emerald-400/15 px-2 py-0.5 text-[11px] font-medium text-emerald-200">
-                                Covered
-                              </span>
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[rgba(8,11,22,0.95)] to-transparent" />
                     </div>
                   </div>
                 </div>
