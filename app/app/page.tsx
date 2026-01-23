@@ -223,7 +223,7 @@ export default function AppPage() {
 
   return (
     <div className="space-y-10">
-      <section className="grid gap-6 lg:grid-cols-[1.4fr_0.6fr]">
+      <section className="accent-rail grid gap-6 lg:grid-cols-[1.4fr_0.6fr]">
         <UploadCard
           onFileSelect={(file) => {
             setAnalysisError(null);

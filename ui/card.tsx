@@ -1,14 +1,12 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { cardStyles, surfaces } from "@/lib/ui-tokens";
 
 const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn(
-        "rounded-2xl border border-white/70 bg-white/70 shadow-soft backdrop-blur-sm",
-        className
-      )}
+      className={cn("rounded-2xl", surfaces.card, className)}
       {...props}
     />
   )
@@ -17,7 +15,7 @@ Card.displayName = "Card";
 
 const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("card-glass rounded-t-2xl px-6 py-5", className)} {...props} />
+    <div ref={ref} className={cn(cardStyles.header, "rounded-t-2xl px-6 py-5", className)} {...props} />
   )
 );
 CardHeader.displayName = "CardHeader";

@@ -4,8 +4,8 @@ import { useRef } from "react";
 import { Card, CardContent, CardHeader } from "@/ui/card";
 import { Button } from "@/ui/button";
 import { cn } from "@/lib/utils";
-import { focusRing, typography } from "@/lib/ui-tokens";
-import { FileText, UploadCloud } from "lucide-react";
+import { cta, dividers, focusRing, typography } from "@/lib/ui-tokens";
+import { FileText, Sparkles, UploadCloud } from "lucide-react";
 
 type UploadCardProps = {
   onFileSelect: (file: File) => void;
@@ -23,7 +23,8 @@ type UploadCardProps = {
   fallbackMessage?: string;
 };
 
-const formatBadges = ["PDF", "PNG", "JPG"];
+const formatChips = ["PDF", "PNG", "JPG"];
+const acceptedHint = "Accepted formats: PDF, PNG, JPG - Max 10MB";
 
 export function UploadCard({
   onFileSelect,
@@ -50,7 +51,8 @@ export function UploadCard({
 
   return (
     <Card className="overflow-hidden">
-      <CardHeader>
+      <CardHeader className={cn("border-b bg-white/80", dividers.strong)}>
+        <div className="-mx-6 -mt-5 mb-4 h-1 bg-indigo-200/70" />
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-sm font-semibold">Upload a bill</p>
@@ -58,104 +60,153 @@ export function UploadCard({
               PDF or image. We extract text securely and locally in memory.
             </p>
           </div>
-          <Button variant="outline" size="sm" onClick={onDemo} disabled={processing}>
-            Try demo bill
-          </Button>
+          <span className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[11px] text-slate-500">
+            Tool panel
+          </span>
         </div>
       </CardHeader>
-      <CardContent className="space-y-4">
-        <button
-          type="button"
-          className={cn(
-            "flex min-h-[170px] w-full flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-slate-200",
-            "bg-white/60 px-6 text-center transition hover:border-indigo-200",
-            focusRing,
-            isDisabled && "cursor-not-allowed opacity-60"
-          )}
-          onClick={() => {
-            if (!isDisabled) {
-              inputRef.current?.click();
-            }
-          }}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
+      <CardContent className="space-y-4 pt-5">
+        <div className={cn("rounded-2xl border bg-white/80 p-4", dividers.strong)}>
+          <button
+            type="button"
+            className={cn(
+              "flex min-h-[170px] w-full flex-col items-center justify-center gap-3 rounded-2xl",
+              "border border-dashed border-slate-200 bg-white/90 px-6 text-center transition hover:border-indigo-200",
+              focusRing,
+              isDisabled && "cursor-not-allowed opacity-60"
+            )}
+            onClick={() => {
               if (!isDisabled) {
                 inputRef.current?.click();
               }
-            }
-          }}
-          disabled={isDisabled}
-          aria-label="Upload a bill file"
-        >
-          <UploadCloud className="h-6 w-6 text-indigo-500" />
-          <div>
-            <p className="text-sm font-medium">Drop your invoice or browse</p>
-            <p className="text-xs text-slate-500">Fastest results with itemized statements.</p>
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                if (!isDisabled) {
+                  inputRef.current?.click();
+                }
+              }
+            }}
+            disabled={isDisabled}
+            aria-label="Upload a bill file"
+          >
+            <UploadCloud className="h-6 w-6 text-indigo-500" />
+            <div>
+              <p className="text-sm font-medium">Drop your invoice or browse</p>
+              <p className="text-xs text-slate-500">Fastest results with itemized statements.</p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
+              {formatChips.map((format) => (
+                <span
+                  key={format}
+                  className="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] text-slate-600"
+                >
+                  {format}
+                </span>
+              ))}
+              <span className="text-[11px] text-slate-400">Max 10MB</span>
+            </div>
+          </button>
+          <input
+            ref={inputRef}
+            type="file"
+            accept="application/pdf,image/*"
+            className="hidden"
+            aria-label="Select a bill file"
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              if (file) {
+                onFileSelect(file);
+              }
+            }}
+            disabled={isDisabled}
+          />
+        </div>
+
+        <div className={cn("rounded-2xl border bg-[hsl(var(--surface-band))] p-4", dividers.strong)}>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p className={typography.label}>Status</p>
+              <p className="mt-2 text-sm font-medium text-slate-900">
+                {selectedFile ? `Selected: ${selectedFile.name}` : "No file selected"}
+              </p>
+              <p className="text-xs text-slate-500">{acceptedHint}</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button variant="ghost" size="sm" onClick={onToggleText}>
+                {showText ? "Hide text input" : "Paste text instead"}
+              </Button>
+              {selectedFile ? (
+                <Button variant="outline" size="sm" onClick={onClear}>
+                  Clear file
+                </Button>
+              ) : null}
+            </div>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
-            {formatBadges.map((format) => (
-              <span key={format} className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[11px]">
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            {formatChips.map((format) => (
+              <span
+                key={`${format}-hint`}
+                className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[11px] text-slate-600"
+              >
                 {format}
               </span>
             ))}
-            <span className="text-[11px] text-slate-400">Max 10MB</span>
           </div>
           {selectedFile ? (
-            <div className="flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600">
+            <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs text-slate-600">
               <FileText className="h-3.5 w-3.5" />
               {selectedFile.name}
             </div>
+          ) : (
+            <p className="mt-3 text-xs text-slate-500">Add a file to unlock instant analysis.</p>
+          )}
+          {showText ? (
+            <div className={cn("mt-4 border-t pt-4", dividers.strong)}>
+              <label className={typography.label} htmlFor="paste-text">Paste itemized text</label>
+              <textarea
+                id="paste-text"
+                value={textValue}
+                onChange={(event) => onTextChange(event.target.value)}
+                placeholder="Paste itemized bill text here..."
+                className={cn(
+                  "mt-2 min-h-[140px] w-full rounded-xl border border-slate-200 bg-white/80 p-3 text-sm",
+                  focusRing
+                )}
+                disabled={isDisabled}
+              />
+            </div>
           ) : null}
-        </button>
-        <input
-          ref={inputRef}
-          type="file"
-          accept="application/pdf,image/*"
-          className="hidden"
-          aria-label="Select a bill file"
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            if (file) {
-              onFileSelect(file);
-            }
-          }}
-          disabled={isDisabled}
-        />
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Button variant="ghost" size="sm" onClick={onToggleText}>
-            {showText ? "Hide text input" : "Paste text instead"}
-          </Button>
-          {selectedFile ? (
-            <Button variant="outline" size="sm" onClick={onClear}>
-              Clear file
+        </div>
+
+        <div className="rounded-2xl border border-indigo-200/70 bg-indigo-50/60 p-4">
+          <div className="flex flex-wrap gap-3">
+            <Button
+              size="lg"
+              className={cn("flex-1 text-base", cta.primary)}
+              onClick={onAnalyze}
+              disabled={disableAnalyze}
+            >
+              <Sparkles className="mr-2 h-4 w-4" />
+              Analyze bill
             </Button>
-          ) : null}
-        </div>
-        {showText ? (
-          <div className="space-y-2">
-            <label className={typography.label} htmlFor="paste-text">Paste itemized text</label>
-            <textarea
-              id="paste-text"
-              value={textValue}
-              onChange={(event) => onTextChange(event.target.value)}
-              placeholder="Paste itemized bill text here..."
-              className={cn(
-                "min-h-[140px] w-full rounded-xl border border-slate-200 bg-white/80 p-3 text-sm",
-                focusRing
-              )}
-              disabled={isDisabled}
-            />
+            <Button
+              variant="outline"
+              size="lg"
+              className={cn("flex-1", cta.secondary)}
+              onClick={onDemo}
+              disabled={processing}
+            >
+              Try demo bill
+            </Button>
           </div>
-        ) : null}
-        <div className="flex flex-wrap gap-3">
-          <Button onClick={onAnalyze} disabled={disableAnalyze}>
-            Analyze bill
-          </Button>
+          <p className="mt-3 text-xs text-slate-500">Runs locally in memory. Nothing stored after analysis.</p>
         </div>
+
         {errorMessage ? (
           <div
-            className="rounded-xl border border-rose-100 bg-rose-50 px-4 py-3 text-xs text-rose-700"
+            className="rounded-xl border border-rose-200/70 bg-rose-50/80 px-4 py-3 text-xs text-rose-700"
             role="alert"
           >
             <p className="text-sm font-semibold">We could not read that file.</p>
