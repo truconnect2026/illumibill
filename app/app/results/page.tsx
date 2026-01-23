@@ -156,7 +156,7 @@ export default function ResultsPage() {
           <Skeleton className="h-10 w-1/2" />
           <Skeleton className="h-28 w-full" />
         </div>
-        <div className="grid gap-6 lg:grid-cols-[1.1fr_0.6fr]">
+        <div className="accent-rail grid gap-6 lg:grid-cols-[0.85fr_1.4fr]">
           <div className="space-y-6">
             <Skeleton className="h-40 w-full" />
             <Skeleton className="h-64 w-full" />
@@ -172,7 +172,7 @@ export default function ResultsPage() {
       <Card>
         <CardContent className="space-y-3 pt-6 text-center">
           <p className="text-sm font-semibold">No analysis found.</p>
-          <p className="text-xs text-[hsl(var(--muted-foreground))]">{error || "Run a new analysis to see results."}</p>
+          <p className="text-xs text-white/60">{error || "Run a new analysis to see results."}</p>
           <Button asChild>
             <Link href="/app">Start new analysis</Link>
           </Button>
@@ -185,51 +185,51 @@ export default function ResultsPage() {
     <div className="space-y-8">
       <ResultsHeader analysis={analysis} onOpenReport={handleOpenReport} onPrint={handlePrint} />
 
-      <section className="grid gap-6 lg:grid-cols-[1.1fr_0.6fr]">
+      <section className="accent-rail grid gap-6 lg:grid-cols-[0.85fr_1.4fr]">
         <div className="space-y-6">
-          <div className="grid gap-6 lg:grid-cols-2">
-            <FindingsCard items={analysis.lineItems} />
-            <CategoryBreakdownCard items={analysis.lineItems} />
+          <FindingsCard items={analysis.lineItems} />
+          <InsightRail analysis={analysis} onOpenReport={handleOpenReport} onPrint={handlePrint} />
+          <CategoryBreakdownCard items={analysis.lineItems} />
+        </div>
+
+        <div className="space-y-4">
+          <div className="lg:sticky lg:top-24">
+            <FiltersBar
+              filters={filters}
+              categories={categories}
+              totalCount={analysis.lineItems.length}
+              filteredCount={filteredItems.length}
+              onChange={setFilters}
+              onReset={() =>
+                setFilters({
+                  flaggedOnly: false,
+                  severity: "all",
+                  category: "all",
+                  sort: "severity"
+                })
+              }
+            />
           </div>
 
           <Card className="print-card">
             <CardHeader>
               <div>
                 <p className="text-sm font-semibold">Line item analysis</p>
-                <p className="text-xs text-[hsl(var(--muted-foreground))]">
+                <p className="text-xs text-white/60">
                   Filter, sort, and expand to view details, explanations, and benchmarks.
                 </p>
               </div>
             </CardHeader>
             <CardContent className="space-y-4">
-              <FiltersBar
-                filters={filters}
-                categories={categories}
-                totalCount={analysis.lineItems.length}
-                filteredCount={filteredItems.length}
-                onChange={setFilters}
-                onReset={() =>
-                  setFilters({
-                    flaggedOnly: false,
-                    severity: "all",
-                    category: "all",
-                    sort: "severity"
-                  })
-                }
-              />
               {filteredItems.length ? (
                 <LineItemList items={filteredItems} />
               ) : (
-                <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-6 text-center text-sm text-slate-500">
+                <div className="rounded-xl border border-white/10 bg-white/5 px-4 py-6 text-center text-sm text-white/50">
                   No items match these filters. Reset to view all line items.
                 </div>
               )}
             </CardContent>
           </Card>
-        </div>
-
-        <div className="space-y-6">
-          <InsightRail analysis={analysis} onOpenReport={handleOpenReport} onPrint={handlePrint} />
         </div>
       </section>
     </div>

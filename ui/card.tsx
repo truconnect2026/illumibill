@@ -6,7 +6,7 @@ const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn("rounded-2xl", surfaces.card, className)}
+      className={cn("rounded-[28px]", surfaces.card, className)}
       {...props}
     />
   )
@@ -15,7 +15,7 @@ Card.displayName = "Card";
 
 const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn(cardStyles.header, "rounded-t-2xl px-6 py-5", className)} {...props} />
+    <div ref={ref} className={cn(cardStyles.header, "rounded-t-[28px] px-6 py-5", className)} {...props} />
   )
 );
 CardHeader.displayName = "CardHeader";

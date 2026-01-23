@@ -4,6 +4,7 @@ import { Badge } from "@/ui/badge";
 import { Download, MessageCircle, ShieldCheck } from "lucide-react";
 import { DocumentAnalysis } from "@/lib/types";
 import { formatCurrency } from "@/lib/analysis-utils";
+import { typography } from "@/lib/ui-tokens";
 
 export function InsightRail({
   analysis,
@@ -25,16 +26,16 @@ export function InsightRail({
   return (
     <Card className="sticky top-6">
       <CardHeader>
-        <p className="text-sm font-semibold">Insight rail</p>
-        <p className="text-xs text-[hsl(var(--muted-foreground))]">Next actions and scripts.</p>
+        <p className={typography.sectionTitle}>Next actions</p>
+        <p className="text-[15px] font-semibold text-white">Suggested follow-ups</p>
       </CardHeader>
       <CardContent className="space-y-5 text-sm">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-emerald-500" />
-            <p className="font-medium">Next actions</p>
+            <ShieldCheck className="h-4 w-4 text-emerald-300" />
+            <p className="font-medium text-white">Priority checklist</p>
           </div>
-          <ul className="list-disc space-y-2 pl-4 text-xs text-[hsl(var(--muted-foreground))]">
+          <ul className="list-disc space-y-2 pl-4 text-xs text-white/60">
             <li>Request itemized CPT/HCPCS or task descriptions for every flagged item.</li>
             <li>Ask for any negotiated or prompt-pay discounts available.</li>
             <li>Compare flagged charges to insurer or state benchmarks.</li>
@@ -42,16 +43,16 @@ export function InsightRail({
         </div>
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <MessageCircle className="h-4 w-4 text-indigo-500" />
-            <p className="font-medium">Script for billing</p>
+            <MessageCircle className="h-4 w-4 text-sky-300" />
+            <p className="font-medium text-white">Script for billing</p>
           </div>
-          <p className="text-xs text-[hsl(var(--muted-foreground))]">
+          <p className="text-xs text-white/60">
             "Could you provide the itemized codes, justification for the flagged amounts, and any available
             adjustments or discounts?"
           </p>
         </div>
         {analysis.summary.estimatedOverpayRange ? (
-          <div className="rounded-xl border border-amber-100 bg-amber-50 px-3 py-2 text-xs text-amber-700">
+          <div className="rounded-[18px] border border-amber-400/40 bg-amber-400/15 px-3 py-2 text-xs text-amber-200">
             <p className="font-semibold">Reference estimate</p>
             <p>
               Potential overpay range: {formatCurrency(analysis.summary.estimatedOverpayRange[0])} -
@@ -67,7 +68,7 @@ export function InsightRail({
           <Button size="sm" onClick={onOpenReport} disabled={!onOpenReport}>
             Download report
           </Button>
-          <Badge>Shareable</Badge>
+          <Badge className="border-white/10 bg-white/10 text-white/70">Shareable</Badge>
         </div>
       </CardContent>
     </Card>

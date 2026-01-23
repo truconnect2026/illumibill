@@ -254,14 +254,14 @@ export default function AppPage() {
             <CardContent className="space-y-4 pt-6">
               <div>
                 <p className={typography.label}>Status</p>
-                <p className="mt-2 text-sm text-slate-600">
-                  Free remaining: <span className="font-semibold text-slate-900">{freeRemaining}</span>
+                <p className="mt-2 text-sm text-white/60">
+                  Free remaining: <span className="font-semibold text-white">{freeRemaining}</span>
                 </p>
-                <p className="text-sm text-slate-600">
-                  Credits: <span className="font-semibold text-slate-900">{entitlement.credits}</span>
+                <p className="text-sm text-white/60">
+                  Credits: <span className="font-semibold text-white">{entitlement.credits}</span>
                 </p>
-                <p className="text-sm text-slate-600">
-                  Pro: <span className="font-semibold text-slate-900">{entitlement.subscriptionActive ? "Active" : "Inactive"}</span>
+                <p className="text-sm text-white/60">
+                  Pro: <span className="font-semibold text-white">{entitlement.subscriptionActive ? "Active" : "Inactive"}</span>
                 </p>
               </div>
               <div>
@@ -275,7 +275,7 @@ export default function AppPage() {
                   }}
                   placeholder="you@company.com"
                   className={cn(
-                    "mt-2 w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm",
+                    "mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-white/80 placeholder:text-white/40",
                     focusRing
                   )}
                 />
@@ -306,25 +306,25 @@ export default function AppPage() {
                     key={item.id}
                     href={`/app/results?id=${item.id}`}
                     className={cn(
-                      "flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/70 px-4 py-3 text-sm transition",
-                      "hover:border-indigo-200",
+                      "flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm transition",
+                      "hover:border-white/30",
                       focusRing
                     )}
                   >
                     <div>
-                      <p className="font-medium text-slate-900 capitalize">{item.docType} report</p>
-                      <p className="text-xs text-slate-500">
+                      <p className="font-medium text-white capitalize">{item.docType} report</p>
+                      <p className="text-xs text-white/50">
                         {formatDate(item.createdAt)} at {formatTime(item.createdAt)}
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm font-semibold text-slate-900 tabular-nums">{formatCurrency(item.summary.total)}</p>
-                      <p className="text-xs text-slate-500">{item.summary.flaggedCount} flags</p>
+                      <p className="text-sm font-semibold text-white tabular-nums">{formatCurrency(item.summary.total)}</p>
+                      <p className="text-xs text-white/50">{item.summary.flaggedCount} flags</p>
                     </div>
                   </Link>
                 ))
               ) : (
-                <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-6 text-center text-sm text-slate-500">
+                <div className="rounded-xl border border-white/10 bg-white/5 px-4 py-6 text-center text-sm text-white/50">
                   No recent analyses yet. Run a bill to see it here.
                 </div>
               )}
@@ -341,7 +341,7 @@ export default function AppPage() {
                   <Skeleton className="h-4 w-1/2" />
                 </div>
               ) : (
-                <p className="text-xs text-slate-500">Analysis steps will appear here while your document is processed.</p>
+                <p className="text-xs text-white/50">Analysis steps will appear here while your document is processed.</p>
               )}
             </CardContent>
           </Card>

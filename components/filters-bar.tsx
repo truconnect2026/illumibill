@@ -26,14 +26,14 @@ export function FiltersBar({
   onReset: () => void;
 }) {
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white/70 px-4 py-3">
+    <div className="glass-card flex flex-col gap-3 rounded-[24px] px-4 py-3">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           <Button
             variant={filters.flaggedOnly ? "default" : "outline"}
             size="sm"
             onClick={() => onChange({ ...filters, flaggedOnly: !filters.flaggedOnly })}
-            className={cn("h-8", filters.flaggedOnly && "shadow-soft")}
+            className={cn("h-8 px-4 text-xs", filters.flaggedOnly && "glow-shadow")}
           >
             Flagged only
           </Button>
@@ -44,7 +44,11 @@ export function FiltersBar({
                 aria-label="Filter by severity"
                 value={filters.severity}
                 onChange={(event) => onChange({ ...filters, severity: event.target.value as FiltersState["severity"] })}
-                className={cn("rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs", focusRing)}
+                className={cn(
+                  "rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-white/70",
+                  "focus:border-white/30",
+                  focusRing
+                )}
               >
                 <option value="all">All</option>
                 <option value="high">High</option>
@@ -58,7 +62,11 @@ export function FiltersBar({
                 aria-label="Filter by category"
                 value={filters.category}
                 onChange={(event) => onChange({ ...filters, category: event.target.value })}
-                className={cn("rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs", focusRing)}
+                className={cn(
+                  "rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-white/70",
+                  "focus:border-white/30",
+                  focusRing
+                )}
               >
                 <option value="all">All</option>
                 {categories.map((category) => (
@@ -74,7 +82,11 @@ export function FiltersBar({
                 aria-label="Sort line items"
                 value={filters.sort}
                 onChange={(event) => onChange({ ...filters, sort: event.target.value as FiltersState["sort"] })}
-                className={cn("rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs", focusRing)}
+                className={cn(
+                  "rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-white/70",
+                  "focus:border-white/30",
+                  focusRing
+                )}
               >
                 <option value="severity">Severity</option>
                 <option value="amount_desc">Amount (high to low)</option>
@@ -84,7 +96,7 @@ export function FiltersBar({
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Badge className="border-slate-200 bg-slate-50 text-slate-500">
+          <Badge className="border-white/10 bg-white/10 text-white/70">
             Showing {filteredCount} of {totalCount}
           </Badge>
           <Button variant="ghost" size="sm" onClick={onReset}>

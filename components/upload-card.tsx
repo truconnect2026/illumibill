@@ -51,27 +51,27 @@ export function UploadCard({
 
   return (
     <Card className="overflow-hidden">
-      <CardHeader className={cn("border-b bg-white/80", dividers.strong)}>
-        <div className="-mx-6 -mt-5 mb-4 h-1 bg-indigo-200/70" />
+      <CardHeader className={cn("border-b bg-white/5", dividers.dark)}>
+        <div className="-mx-6 -mt-5 mb-4 h-1 rounded-full neon-gradient" />
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-sm font-semibold">Upload a bill</p>
-            <p className="text-sm text-[hsl(var(--muted-foreground))]">
+            <p className="text-sm font-semibold text-white">Upload a bill</p>
+            <p className="text-sm text-white/60">
               PDF or image. We extract text securely and locally in memory.
             </p>
           </div>
-          <span className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[11px] text-slate-500">
+          <span className="rounded-full border border-white/10 bg-white/10 px-2 py-0.5 text-[11px] text-white/70">
             Tool panel
           </span>
         </div>
       </CardHeader>
       <CardContent className="space-y-4 pt-5">
-        <div className={cn("rounded-2xl border bg-white/80 p-4", dividers.strong)}>
+        <div className={cn("rounded-[24px] border bg-white/5 p-4", dividers.dark)}>
           <button
             type="button"
             className={cn(
-              "flex min-h-[170px] w-full flex-col items-center justify-center gap-3 rounded-2xl",
-              "border border-dashed border-slate-200 bg-white/90 px-6 text-center transition hover:border-indigo-200",
+              "flex min-h-[170px] w-full flex-col items-center justify-center gap-3 rounded-[22px]",
+              "border border-dashed border-white/15 bg-white/5 px-6 text-center transition hover:border-white/30 hover:bg-white/10",
               focusRing,
               isDisabled && "cursor-not-allowed opacity-60"
             )}
@@ -91,21 +91,21 @@ export function UploadCard({
             disabled={isDisabled}
             aria-label="Upload a bill file"
           >
-            <UploadCloud className="h-6 w-6 text-indigo-500" />
+            <UploadCloud className="h-6 w-6 text-sky-300" />
             <div>
-              <p className="text-sm font-medium">Drop your invoice or browse</p>
-              <p className="text-xs text-slate-500">Fastest results with itemized statements.</p>
+              <p className="text-sm font-medium text-white">Drop your invoice or browse</p>
+              <p className="text-xs text-white/60">Fastest results with itemized statements.</p>
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
+            <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-white/60">
               {formatChips.map((format) => (
                 <span
                   key={format}
-                  className="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] text-slate-600"
+                  className="rounded-full border border-white/15 bg-white/10 px-2 py-0.5 text-[11px] text-white/70"
                 >
                   {format}
                 </span>
               ))}
-              <span className="text-[11px] text-slate-400">Max 10MB</span>
+              <span className="text-[11px] text-white/50">Max 10MB</span>
             </div>
           </button>
           <input
@@ -124,14 +124,14 @@ export function UploadCard({
           />
         </div>
 
-        <div className={cn("rounded-2xl border bg-[hsl(var(--surface-band))] p-4", dividers.strong)}>
+        <div className={cn("rounded-[24px] border bg-white/5 p-4", dividers.dark)}>
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className={typography.label}>Status</p>
-              <p className="mt-2 text-sm font-medium text-slate-900">
+              <p className="mt-2 text-sm font-medium text-white">
                 {selectedFile ? `Selected: ${selectedFile.name}` : "No file selected"}
               </p>
-              <p className="text-xs text-slate-500">{acceptedHint}</p>
+              <p className="text-xs text-white/60">{acceptedHint}</p>
             </div>
             <div className="flex flex-wrap gap-2">
               <Button variant="ghost" size="sm" onClick={onToggleText}>
@@ -148,22 +148,22 @@ export function UploadCard({
             {formatChips.map((format) => (
               <span
                 key={`${format}-hint`}
-                className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[11px] text-slate-600"
+                className="rounded-full border border-white/15 bg-white/10 px-2 py-0.5 text-[11px] text-white/70"
               >
                 {format}
               </span>
             ))}
           </div>
           {selectedFile ? (
-            <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs text-slate-600">
+            <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs text-white/70">
               <FileText className="h-3.5 w-3.5" />
               {selectedFile.name}
             </div>
           ) : (
-            <p className="mt-3 text-xs text-slate-500">Add a file to unlock instant analysis.</p>
+            <p className="mt-3 text-xs text-white/60">Add a file to unlock instant analysis.</p>
           )}
           {showText ? (
-            <div className={cn("mt-4 border-t pt-4", dividers.strong)}>
+            <div className={cn("mt-4 border-t pt-4", dividers.dark)}>
               <label className={typography.label} htmlFor="paste-text">Paste itemized text</label>
               <textarea
                 id="paste-text"
@@ -171,7 +171,8 @@ export function UploadCard({
                 onChange={(event) => onTextChange(event.target.value)}
                 placeholder="Paste itemized bill text here..."
                 className={cn(
-                  "mt-2 min-h-[140px] w-full rounded-xl border border-slate-200 bg-white/80 p-3 text-sm",
+                  "mt-2 min-h-[140px] w-full rounded-xl border border-white/15 bg-white/5 p-3 text-sm text-white/80",
+                  "placeholder:text-white/40",
                   focusRing
                 )}
                 disabled={isDisabled}
@@ -180,7 +181,7 @@ export function UploadCard({
           ) : null}
         </div>
 
-        <div className="rounded-2xl border border-indigo-200/70 bg-indigo-50/60 p-4">
+        <div className="rounded-[24px] border border-white/15 bg-white/5 p-4">
           <div className="flex flex-wrap gap-3">
             <Button
               size="lg"
@@ -201,12 +202,12 @@ export function UploadCard({
               Try demo bill
             </Button>
           </div>
-          <p className="mt-3 text-xs text-slate-500">Runs locally in memory. Nothing stored after analysis.</p>
+          <p className="mt-3 text-xs text-white/60">Runs locally in memory. Nothing stored after analysis.</p>
         </div>
 
         {errorMessage ? (
           <div
-            className="rounded-xl border border-rose-200/70 bg-rose-50/80 px-4 py-3 text-xs text-rose-700"
+            className="rounded-[20px] border border-rose-400/40 bg-rose-400/15 px-4 py-3 text-xs text-rose-200"
             role="alert"
           >
             <p className="text-sm font-semibold">We could not read that file.</p>

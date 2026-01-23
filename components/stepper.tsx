@@ -18,14 +18,14 @@ export function Stepper({ activeIndex }: { activeIndex: number }) {
             <div
               className={cn(
                 "flex h-7 w-7 items-center justify-center rounded-full border text-xs font-semibold",
-                isComplete && "border-emerald-200 bg-emerald-50 text-emerald-700",
-                isActive && "border-indigo-200 bg-indigo-50 text-indigo-700",
-                !isActive && !isComplete && "border-slate-200 bg-white text-slate-500"
+                isComplete && "border-emerald-400/50 bg-emerald-400/15 text-emerald-200",
+                isActive && "border-sky-400/50 bg-sky-400/15 text-sky-200",
+                !isActive && !isComplete && "border-white/15 bg-white/5 text-white/60"
               )}
             >
               {index + 1}
             </div>
-            <span className={cn("text-slate-500", isActive && "text-slate-900 font-medium")}>{step}</span>
+            <span className={cn("text-white/60", isActive && "text-white font-medium")}>{step}</span>
           </div>
         );
       })}

@@ -26,12 +26,12 @@ export function ResultsHeader({
   };
 
   return (
-    <section className="space-y-4">
+    <section className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <Badge className="border-indigo-200 bg-indigo-50 text-indigo-700">Report</Badge>
+          <Badge className="neon-gradient text-white">Report</Badge>
           <h1 className={typography.h1}>Analysis results</h1>
-          <p className="mt-1 text-xs text-[hsl(var(--muted-foreground))]">
+          <p className="text-xs text-white/60">
             Generated {formatDate(analysis.createdAt)} at {formatTime(analysis.createdAt)}
           </p>
         </div>

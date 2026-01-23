@@ -24,25 +24,25 @@ export function CategoryBreakdownCard({ items }: { items: LineItem[] }) {
   return (
     <Card className="print-card">
       <CardHeader>
-        <p className={typography.h3}>Category breakdown</p>
-        <p className={typography.meta}>Totals by category with item count.</p>
+        <p className={typography.sectionTitle}>Category breakdown</p>
+        <p className="text-[15px] font-semibold text-white">Totals with item count</p>
       </CardHeader>
       <CardContent className="space-y-3 text-sm">
         {totals.length ? (
           totals.map((row) => (
             <div
               key={row.category}
-              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white/70 px-4 py-3"
+              className="flex items-center justify-between rounded-[18px] border border-white/10 bg-white/5 px-4 py-3"
             >
               <div>
-                <p className="font-medium text-slate-900">{categoryLabels[row.category]}</p>
-                <p className="text-xs text-slate-500">{row.count} items</p>
+                <p className="font-medium text-white">{categoryLabels[row.category]}</p>
+                <p className="text-xs text-white/50">{row.count} items</p>
               </div>
-              <p className="text-sm font-semibold tabular-nums text-slate-900">{formatCurrency(row.total)}</p>
+              <p className="text-sm font-semibold tabular-nums text-white">{formatCurrency(row.total)}</p>
             </div>
           ))
         ) : (
-          <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-6 text-center text-sm text-slate-500">
+          <div className="rounded-[18px] border border-white/10 bg-white/5 px-4 py-6 text-center text-sm text-white/50">
             No categories detected yet.
           </div>
         )}

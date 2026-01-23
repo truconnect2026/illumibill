@@ -86,7 +86,7 @@ export default function ReportPage() {
       <Card>
         <CardContent className="space-y-3 pt-6 text-center">
           <p className="text-sm font-semibold">No report found.</p>
-          <p className="text-xs text-[hsl(var(--muted-foreground))]">Run a new analysis to generate a report.</p>
+          <p className="text-xs text-white/60">Run a new analysis to generate a report.</p>
           <Button asChild>
             <Link href="/app">Start new analysis</Link>
           </Button>
@@ -98,7 +98,7 @@ export default function ReportPage() {
   return (
     <PrintStyles>
       <div className="space-y-8">
-        <div className="flex flex-wrap items-center justify-between gap-3 no-print">
+        <div className="no-print flex flex-wrap items-center justify-between gap-3">
           <Button variant="outline" size="sm" onClick={() => window.print()}>
             Print report
           </Button>
@@ -107,7 +107,9 @@ export default function ReportPage() {
           </Button>
         </div>
 
-        <ResultsHeader analysis={analysis} showActions={false} />
+        <div className="border-b border-white/10 pb-6">
+          <ResultsHeader analysis={analysis} showActions={false} />
+        </div>
 
         <div className="grid gap-6 md:grid-cols-2">
           <FindingsCard items={analysis.lineItems} />
@@ -117,7 +119,7 @@ export default function ReportPage() {
         <Card className="print-card print-page-break">
           <CardHeader>
             <p className="text-sm font-semibold">Line item details</p>
-            <p className="text-xs text-[hsl(var(--muted-foreground))]">
+            <p className="text-xs text-white/60">
               All items expanded for sharing and offline review.
             </p>
           </CardHeader>
