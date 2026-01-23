@@ -11,28 +11,31 @@ export default function HomePage() {
     <main className={cn(surfaces.page, "pb-24")}>
       <div className={cn(layout.container, "pt-10")}>
         <div className={cn(surfaces.canvas, "overflow-hidden")}>
-          <header className={cn(
-            "flex flex-wrap items-center justify-between gap-4 border-b px-8 pb-6 pt-8",
-            dividers.dark
-          )}>
-            <Link href="/" className={cn("rounded-full text-sm font-semibold tracking-wide", focusRing)}>
-              IllumiBill
-            </Link>
-            <div className="flex flex-wrap items-center gap-3">
-              <Button variant="ghost" size="sm" asChild>
-                <Link href="/privacy">Privacy</Link>
-              </Button>
-              <Button variant="outline" size="sm" asChild>
-                <Link href="/billing">Billing</Link>
-              </Button>
-              <Button asChild>
-                <Link href="/app">Analyze a bill</Link>
-              </Button>
-            </div>
-          </header>
-
           <div className={cn("divide-y", dividers.dark)}>
             <section className={cn("section-hero px-8 py-12 sm:py-14", surfaces.band)}>
+              <header
+                className={cn(
+                  "flex flex-wrap items-center justify-between gap-4 px-8 pb-6 pt-6",
+                  dividers.dark
+                )}
+              >
+                <Link href="/" className={cn("rounded-full text-sm font-semibold tracking-wide", focusRing)}>
+                  IllumiBill
+                </Link>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button variant="ghost" size="sm" asChild>
+                    <Link href="/privacy">Privacy</Link>
+                  </Button>
+                  <Button variant="outline" size="sm" asChild>
+                    <Link href="/billing">Billing</Link>
+                  </Button>
+                  <Button asChild>
+                    <Link href="/app">Analyze a bill</Link>
+                  </Button>
+                </div>
+              </header>
+              <div className="border-b border-white/10" />
+
               <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
                 <div className="space-y-6">
                   <Badge className="neon-gradient text-white shadow-soft">Bill decoder</Badge>
@@ -73,7 +76,7 @@ export default function HomePage() {
                   <div className="relative">
                     <div className="absolute -inset-4 rounded-[32px] border border-white/10 bg-white/5 blur-[1px]" />
                     <div className="absolute -inset-2 rounded-[30px] border border-white/15 bg-white/10" />
-                    <div className="relative max-h-[420px] space-y-3 overflow-hidden">
+                    <div className="relative max-h-[320px] space-y-3 overflow-hidden">
                       <Card className="overflow-hidden">
                         <CardContent className="grid grid-cols-3 gap-4 pt-5 text-sm">
                           <div>
